@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="portraitBg" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF" />
+      <stop offset="50%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#ECFEFF" />
+    </linearGradient>
+    <linearGradient id="ringAccent" x1="40" y1="40" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="160" fill="url(#portraitBg)" />
+  <circle cx="160" cy="160" r="144" stroke="url(#ringAccent)" stroke-width="2" stroke-dasharray="8 8" opacity="0.45" />
+  <circle cx="160" cy="122" r="44" fill="#E2E8F0" />
+  <path d="M84 258C92 208 122 184 160 184C198 184 228 208 236 258" fill="#CBD5E1" />
+  <text x="160" y="132" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#475569">HK</text>
+</svg>

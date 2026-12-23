@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background-color: #f8fafc;
+    color: #111827;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    background-color: #090d16;
+    color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+}
+
+.dark .surface-card {
+  background-color: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+.surface-card-hover {
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-hover:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(37, 99, 235, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .surface-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.25);
+}
+
+.coder-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .coder-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+}
+
+/* Terminal blinking cursor */
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-terminal-cursor {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+/* Subtle floating developer icons */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+.animate-float-gentle-delayed {
+  animation: float-gentle 5.4s ease-in-out 1.2s infinite;
+}
+
+/* Animated portrait border ring */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 22s linear infinite;
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 16s linear infinite;
+}
+
+/* SVG circuit data packet flow */
+@keyframes packet-dash {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-packet-flow {
+  animation: packet-dash 1.8s linear infinite;
+}
+
+/* Continuous tech stack marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-tech {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+/* Subtle vertical scan beam for tech schematics */
+@keyframes tech-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-tech-scan {
+  animation: tech-scan 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Animated gradient wash for hero */
+@keyframes gradient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.04);
+  }
+}
+
+.animate-gradient-drift {
+  animation: gradient-drift 12s ease-in-out infinite;
+}
+
+/* Smooth animated gradient shimmer for hero name */
+@keyframes text-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 220% auto;
+  animation: text-shimmer 5.5s ease-in-out infinite;
+}
+
+/* Expanding pulse halo for mind map central hubs */
+@keyframes hub-ping {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.animate-hub-ping {
+  animation: hub-ping 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-hub-ping-delayed {
+  animation: hub-ping 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+/* Diagonal button sheen on hover */
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.group:hover .animate-btn-shimmer {
+  animation: btn-shimmer 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-packet-flow-slow {
+  animation: packet-dash 3.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-terminal-cursor,
+  .animate-float-gentle,
+  .animate-float-gentle-delayed,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-packet-flow,
+  .animate-packet-flow-slow,
+  .animate-marquee-tech,
+  .animate-tech-scan,
+  .animate-gradient-drift,
+  .animate-text-shimmer,
+  .animate-hub-ping,
+  .animate-hub-ping-delayed,
+  .group:hover .animate-btn-shimmer {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

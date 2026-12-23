@@ -1,0 +1,6 @@
+{
+  "name": "Harivasan K — JARVIS AI Portfolio",
+  "description": "Futuristic JARVIS-inspired personal portfolio for Harivasan K featuring AI-powered PDF resume analysis, live GitHub repository integration, PDF.js preview, global search, and an interactive Gemini-powered JARVIS assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
