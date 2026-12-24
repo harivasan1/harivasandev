@@ -315,7 +315,8 @@ export function IronManIntro({ onComplete }: IronManIntroProps) {
               className="relative mt-5 text-center"
             >
               <div className="flex flex-nowrap items-baseline justify-center gap-2 sm:gap-3">
-                <h1
+                <div
+                  aria-hidden="true"
                   className="font-display inline-flex items-center font-bold uppercase text-white"
                   style={{
                     fontSize: 'clamp(1.65rem, 6vw, 3.35rem)',
@@ -340,7 +341,7 @@ export function IronManIntro({ onComplete }: IronManIntroProps) {
                       {letter}
                     </motion.span>
                   ))}
-                </h1>
+                </div>
 
                 <motion.span
                   initial={{ opacity: 0, scale: 0.7 }}

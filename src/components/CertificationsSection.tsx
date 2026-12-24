@@ -12,7 +12,7 @@ interface PreviewCertModalData extends CertificationItem {
   badgeImageUrl?: string;
 }
 
-const GOOGLE_CLOUD_BADGE_IMG = '/assets/aistudio/image_f4ee9391.png';
+const GOOGLE_CLOUD_BADGE_IMG = '/assets/images/google-cloud-badge.webp';
 
 export function CertificationsSection({ portfolio }: CertificationsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -174,7 +174,11 @@ export function CertificationsSection({ portfolio }: CertificationsSectionProps)
             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-[#E2E8F0] bg-white p-0.5 shadow-sm">
               <img
                 src={GOOGLE_CLOUD_BADGE_IMG}
-                alt="Google Cloud Technical Series AI Agents Edition badge"
+                alt="Google Cloud Technical Series AI Agents Edition badge earned by Harivasan K"
+                width={80}
+                height={80}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
@@ -264,6 +268,9 @@ export function CertificationsSection({ portfolio }: CertificationsSectionProps)
                       <img
                         src={selectedCert.badgeImageUrl}
                         alt={selectedCert.title}
+                        width={176}
+                        height={176}
+                        decoding="async"
                         className="h-44 w-44 rounded-full border border-[#E2E8F0] bg-white object-cover shadow-md"
                       />
                     </div>

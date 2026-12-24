@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { usePortfolio } from '../contexts/PortfolioContext';
 import { ProjectsSection } from '../components/ProjectsSection';
@@ -9,6 +9,7 @@ import { ResumeCenterSection } from '../components/ResumeCenterSection';
 import { ContactSection } from '../components/ContactSection';
 import { StudyResearchSection } from '../components/StudyResearchSection';
 import { ModuleTechBanner } from '../components/ModuleTechBanner';
+import { SITE_URL, usePageSeo } from '../utils/seo';
 
 function SubPageShell({
   current,
@@ -37,8 +38,35 @@ function SubPageShell({
 }
 
 export function ProjectsPage() {
-  const { portfolio, githubUsername, githubData, githubLoading, githubError, refreshGithub } =
-    usePortfolio();
+  const {
+    portfolio,
+    githubUsername,
+    githubData,
+    githubLoading,
+    githubError,
+    ensureGithubLoaded,
+    refreshGithub,
+  } = usePortfolio();
+
+  usePageSeo({
+    title: 'Projects & Research — Harivasan K | React & Full-Stack Portfolio',
+    description:
+      'Explore full-stack React, MERN, Python, AI RAG, and MCP projects by Harivasan K alongside live GitHub repositories, technical documentation, and research guides.',
+    path: '/projects',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+      ],
+    },
+  });
+
+  useEffect(() => {
+    ensureGithubLoaded();
+  }, [ensureGithubLoaded]);
+
   return (
     <SubPageShell
       current="Projects & Research"
@@ -70,6 +98,22 @@ export function ProjectsPage() {
 
 export function CareerPage() {
   const { portfolio, resumePdfEndpoint, resumeFilename, resumeUpdatedAt } = usePortfolio();
+
+  usePageSeo({
+    title: 'Career, Education & Resume — Harivasan K | Software Developer',
+    description:
+      'View Harivasan K’s MCA and BCA education, VEI Technologies industrial training, Google Cloud badge, certifications, downloadable resume PDF, and direct contact details.',
+    path: '/career',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Career & Resume', item: `${SITE_URL}/career` },
+      ],
+    },
+  });
+
   return (
     <SubPageShell
       current="Career, Resume & Contact"

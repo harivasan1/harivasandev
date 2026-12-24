@@ -243,8 +243,12 @@ export function MindMapSection({ portfolio }: MindMapSectionProps) {
                   )}
                   <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-[#2563EB] bg-[#EFF6FF] p-0.5">
                     <img
-                      src="/assets/aistudio/image_750f2386.png"
-                      alt={portfolio.name}
+                      src="/assets/images/harivasan-k-avatar.webp"
+                      alt={`${portfolio.name} — Full-Stack and AI Developer`}
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full rounded-full object-cover object-top"
                     />
                   </div>
@@ -270,8 +274,12 @@ export function MindMapSection({ portfolio }: MindMapSectionProps) {
         <div className="space-y-4 md:hidden">
           <div className="flex items-center gap-3 rounded-2xl border border-[#2563EB]/40 bg-white p-4 shadow-sm">
             <img
-              src="/assets/aistudio/image_750f2386.png"
-              alt={portfolio.name}
+              src="/assets/images/harivasan-k-avatar.webp"
+              alt={`${portfolio.name} — Full-Stack and AI Developer`}
+              width={56}
+              height={56}
+              loading="lazy"
+              decoding="async"
               className="h-14 w-14 shrink-0 rounded-full border-2 border-[#2563EB] object-cover object-top"
             />
             <div>

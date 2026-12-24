@@ -181,7 +181,11 @@ export function GithubSection({
                   {!avatarError && githubData.profile.avatarUrl ? (
                     <img
                       src={githubData.profile.avatarUrl}
-                      alt={`${githubData.profile.name} avatar`}
+                      alt={`${githubData.profile.name} GitHub profile avatar`}
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => setAvatarError(true)}
                       className="h-12 w-12 rounded-xl border border-[#334155] object-cover"

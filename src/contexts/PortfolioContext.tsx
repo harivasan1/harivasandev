@@ -2,8 +2,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -28,6 +28,7 @@ interface PortfolioContextValue {
   githubData: GithubData | null;
   githubLoading: boolean;
   githubError: string | null;
+  ensureGithubLoaded: () => void;
   refreshGithub: () => Promise<void>;
 }
 
@@ -44,6 +45,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [githubData, setGithubData] = useState<GithubData | null>(null);
   const [githubLoading, setGithubLoading] = useState<boolean>(false);
   const [githubError, setGithubError] = useState<string | null>(null);
+  const githubRequestedRef = useRef<boolean>(false);
 
   const githubUsername = useMemo(
     () => extractGithubUsername(portfolio.githubUrl),
@@ -56,6 +58,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       setGithubError(null);
       return;
     }
+    githubRequestedRef.current = true;
     setGithubLoading(true);
     setGithubError(null);
     try {
@@ -69,9 +72,10 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     }
   }, [githubUsername]);
 
-  useEffect(() => {
+  const ensureGithubLoaded = useCallback(() => {
+    if (githubRequestedRef.current || !githubUsername) return;
     void refreshGithub();
-  }, [refreshGithub]);
+  }, [githubUsername, refreshGithub]);
 
   return (
     <PortfolioContext.Provider
@@ -86,6 +90,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         githubData,
         githubLoading,
         githubError,
+        ensureGithubLoaded,
         refreshGithub,
       }}
     >

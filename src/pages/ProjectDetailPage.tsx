@@ -11,6 +11,7 @@ import {
 } from '../data/harivasanResume';
 import { ProjectVisualPreview } from '../components/ProjectVisualPreview';
 import { ModuleTechBanner } from '../components/ModuleTechBanner';
+import { SITE_URL, usePageSeo } from '../utils/seo';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -18,6 +19,52 @@ export function ProjectDetailPage() {
   const prefersReducedMotion = useReducedMotion();
 
   const project = portfolio.projects.find((p) => p.slug === slug);
+
+  usePageSeo(
+    project
+      ? {
+          title: `${project.title} — Project by Harivasan K`,
+          description: project.shortDescription,
+          path: `/projects/${project.slug}`,
+          ogType: 'article',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+                  {
+                    '@type': 'ListItem',
+                    position: 3,
+                    name: project.title,
+                    item: `${SITE_URL}/projects/${project.slug}`,
+                  },
+                ],
+              },
+              {
+                '@type': project.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+                name: project.title,
+                description: project.shortDescription,
+                url: `${SITE_URL}/projects/${project.slug}`,
+                author: {
+                  '@id': `${SITE_URL}/#person`,
+                },
+                keywords: project.techStack.join(', '),
+                ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+                ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+              },
+            ],
+          },
+        }
+      : {
+          title: 'Project Not Found — Harivasan K',
+          description: 'The requested project page does not exist on Harivasan K’s developer portfolio.',
+          path: slug ? `/projects/${slug}` : '/projects',
+          robots: 'noindex, follow',
+        }
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);

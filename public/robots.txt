@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Preferred canonical sitemap
+Sitemap: https://harivasandev.vercel.app/sitemap.xml

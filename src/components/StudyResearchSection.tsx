@@ -82,9 +82,9 @@ export function StudyResearchSection({ portfolio }: StudyResearchSectionProps) {
             <FlaskConical className="h-4 w-4" aria-hidden="true" />
             <span>Academic Research &amp; Learning Workspace</span>
           </div>
-          <h1 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#111827] dark:text-white sm:text-3xl">
+          <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#111827] dark:text-white sm:text-3xl">
             Study Material &amp; Research
-          </h1>
+          </h2>
           <p className="mt-1 max-w-2xl text-sm text-[#64748B] dark:text-[#94A3B8]">
             Technical study guides, architecture references, and verified research builds.
           </p>
@@ -94,9 +94,9 @@ export function StudyResearchSection({ portfolio }: StudyResearchSectionProps) {
       {/* Uploaded Study Materials & Research Guides */}
       <div className="mb-10">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold text-[#111827] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[#111827] dark:text-white">
             Featured Study Materials &amp; Research Guides
-          </h2>
+          </h3>
           <span className="font-mono text-xs text-[#64748B] dark:text-[#94A3B8]">
             4 Resources · Created by {portfolio.name}
           </span>

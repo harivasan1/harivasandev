@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import { usePortfolio } from '../contexts/PortfolioContext';
@@ -10,8 +10,14 @@ import { CommandPaletteModal } from '../components/CommandPaletteModal';
 
 export function PublicLayout({ children }: { children: ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
-  const { portfolio, githubData, rawResumeText } = usePortfolio();
+  const { portfolio, githubData, rawResumeText, ensureGithubLoaded } = usePortfolio();
   const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    if (searchOpen) {
+      ensureGithubLoaded();
+    }
+  }, [searchOpen, ensureGithubLoaded]);
 
   const { showBackToTop } = useGlobalShortcuts(() => setSearchOpen((prev) => !prev));
 

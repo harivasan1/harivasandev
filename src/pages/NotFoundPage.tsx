@@ -1,7 +1,17 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { usePageSeo } from '../utils/seo';
 
 export function NotFoundPage() {
+  const location = useLocation();
+
+  usePageSeo({
+    title: '404 Page Not Found — Harivasan K',
+    description: 'The requested page does not exist on Harivasan K’s developer portfolio.',
+    path: location.pathname,
+    robots: 'noindex, follow',
+  });
+
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-4 text-center">
       <span className="font-mono text-xs font-semibold tracking-widest text-[#2563EB] uppercase">

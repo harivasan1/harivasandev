@@ -6,6 +6,7 @@ interface GithubCacheEntry {
 }
 
 const githubCache = new Map<string, GithubCacheEntry>();
+const githubInFlight = new Map<string, Promise<GithubData>>();
 const GITHUB_CACHE_TTL_MS = 5 * 60 * 1000;
 
 function isValidGithubUsername(username: string): boolean {
@@ -24,9 +25,16 @@ export async function fetchGithubData(username: string): Promise<GithubData> {
     return cached.data;
   }
 
+  const existingPromise = githubInFlight.get(cacheKey);
+  if (existingPromise) {
+    return existingPromise;
+  }
+
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
   };
+
+  const requestPromise = (async () => {
 
   const [profileRes, reposRes] = await Promise.all([
     fetch(`https://api.github.com/users/${encodeURIComponent(cleanUsername)}`, { headers }),
@@ -99,6 +107,14 @@ export async function fetchGithubData(username: string): Promise<GithubData> {
   });
 
   return payload;
+  })();
+
+  githubInFlight.set(cacheKey, requestPromise);
+  try {
+    return await requestPromise;
+  } finally {
+    githubInFlight.delete(cacheKey);
+  }
 }
 
 export interface AcademicWork {
